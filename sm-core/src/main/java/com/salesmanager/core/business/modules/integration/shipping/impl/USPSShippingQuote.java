@@ -380,7 +380,8 @@ public class USPSShippingQuote implements ShippingQuoteModule {
 				xmldatabuffer.append(pack);
 				xmldatabuffer.append("</MailType>");
 				xmldatabuffer.append("<ValueOfContents>");
-				xmldatabuffer.append(productPriceUtils.getAdminFormatedAmount(store, orderTotal));
+				// 2026-12-08 | CASTDemos | GitHub issue #1 - BUG - incorrect format and currency for the product prices in checkout page
+				xmldatabuffer.append(productPriceUtils.getStoreFormatedAmountWithCurrency(store, orderTotal));
 				xmldatabuffer.append("</ValueOfContents>");
 				xmldatabuffer.append("<Country>");
 				xmldatabuffer.append(destination.getName());

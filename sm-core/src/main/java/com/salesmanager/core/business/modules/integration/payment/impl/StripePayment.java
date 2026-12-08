@@ -140,7 +140,8 @@ public class StripePayment implements PaymentModule {
 			}
 			
 
-			String amnt = productPriceUtils.getAdminFormatedAmount(store, amount);
+			// 2026-12-08 | CASTDemos | GitHub issue #1 - BUG - incorrect format and currency for the product prices in checkout page
+			String amnt = productPriceUtils.getStoreFormatedAmountWithCurrency(store, amount);
 			
 			//stripe does not support floating point
 			//so amnt * 100 or remove floating point
@@ -284,7 +285,8 @@ public class StripePayment implements PaymentModule {
 		Transaction transaction = new Transaction();
 		try {
 			
-			String amnt = productPriceUtils.getAdminFormatedAmount(store, amount);
+			// 2026-12-08 | CASTDemos | GitHub issue #1 - BUG - incorrect format and currency for the product prices in checkout page
+			String amnt = productPriceUtils.getStoreFormatedAmountWithCurrency(store, amount);
 			
 			//stripe does not support floating point
 			//so amnt * 100 or remove floating point
@@ -353,7 +355,8 @@ public class StripePayment implements PaymentModule {
 
 			String trnID = transaction.getTransactionDetails().get("TRNORDERNUMBER");
 			
-			String amnt = productPriceUtils.getAdminFormatedAmount(store, amount);
+			// 2026-12-08 | CASTDemos | GitHub issue #1 - BUG - incorrect format and currency for the product prices in checkout page
+			String amnt = productPriceUtils.getStoreFormatedAmountWithCurrency(store, amount);
 			
 			Stripe.apiKey = apiKey;
 			

@@ -87,7 +87,8 @@ public class PricingServiceImpl implements PricingService {
 	public String getStringAmount(BigDecimal amount, MerchantStore store)
 			throws ServiceException {
 		try {
-			return priceUtil.getAdminFormatedAmount(store, amount);
+			// 2026-12-08 | CASTDemos | GitHub issue #1 - BUG - incorrect format and currency for the product prices in checkout page
+			return priceUtil.getStoreFormatedAmountWithCurrency(store, amount);
 		} catch (Exception e) {
 			LOGGER.error("An error occured when trying to format an amount " + amount.toString());
 			throw new ServiceException(e);
