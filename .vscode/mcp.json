@@ -1,19 +1,20 @@
 {
-	"servers": {
-		"CAST Imaging MCP Server": {
-			"url": "https://demo-imaging-v3.castsoftware.com/mcp",
-			"type": "http",
-			"headers": {
-				"x-api-key": "${input:imaging-key}",
-				"x-user-tenant": "default"
-			}
-		}
-	},
-	"inputs": [
-		{
-			"id": "imaging-key",
-			"type": "promptString",
-			"description": "CAST Imaging API Key"
-		}
-	]
+  "servers": {
+    "CAST Imaging": {
+      "type": "http",
+      "url": "http://localhost:8090/mcp",
+      "headers": {
+        "x-api-key": "8rYohDr5.E8yPLnUcTbVzsdyUKC19VDEYSm277WDK",
+        "x-user-tenant": "default"
+      }
+    },
+    "CAST Gatekeeper": {
+      "type": "http",
+      "url": "http://localhost:8090/mcp/gatekeeper",
+      "headers": {
+        "x-api-key": "8rYohDr5.E8yPLnUcTbVzsdyUKC19VDEYSm277WDK",
+        "x-user-tenant": "default"
+      }
+    }
+  }
 }
